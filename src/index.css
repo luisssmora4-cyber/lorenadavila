@@ -1,0 +1,342 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+/* Lorena Dávila — Media Kit 2027 (COEV Design)
+   Paleta oficial calibrada desde Media Kit Lorena.psd:
+   - Espresso editorial: #3F3734 / #2B2523
+   - Rosa polvo blush:   #F6E0E2
+   - Rosa acento vivo:   #E87EA1 / #F48FB1 / #D65E8A
+   - Gris estudio perla: #D7D9D8 / #C9CBCA
+   - Arena cálida:       #D0C5C1
+*/
+@theme {
+  --font-sans: "SF Pro Display", "SF Pro Text", "Inter Variable", -apple-system, BlinkMacSystemFont, Inter,
+    "Helvetica Neue", Arial, sans-serif;
+  --color-espresso: #3f3734;
+  --color-espresso-deep: #2b2523;
+  --color-blush: #f6e0e2;
+  --color-rose: #e87ea1;
+  --color-rose-vivid: #f48fb1;
+  --color-rose-deep: #c94e7c;
+  --color-studio: #d5d7d6;
+  --color-sand: #d0c5c1;
+}
+
+@property --metal-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@property --tilt-beam-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: #3f3734;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.011em;
+  background: #3f3734;
+  color: #ffffff;
+  overflow-x: clip;
+}
+
+::selection {
+  background: #f48fb1;
+  color: #2b2523;
+}
+
+/* Cursor de escritura estilo macOS */
+@keyframes caret-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.caret {
+  display: inline-block;
+  width: 0.075em;
+  height: 0.92em;
+  margin-left: 0.06em;
+  transform: translateY(0.11em);
+  background: currentColor;
+  border-radius: 1px;
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+/* Marquesina de marcas en Quién soy (idéntica a RangoT4) */
+@keyframes marquee-x {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-x 72s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Aro metálico líquido rosa/cromático (inspirado en MetalButton de RangoT4) */
+@keyframes metal-ring-spin {
+  0% {
+    --metal-angle: 0deg;
+  }
+  100% {
+    --metal-angle: 360deg;
+  }
+}
+
+.lorena-metal-pill {
+  position: relative;
+  display: inline-flex;
+  border-radius: 9999px;
+  padding: 2.5px;
+  background: conic-gradient(
+    from var(--metal-angle),
+    #241e1c 0deg,
+    #f6e0e2 55deg,
+    #ffffff 95deg,
+    #f48fb1 145deg,
+    #e87ea1 195deg,
+    #3f3734 250deg,
+    #fce7f3 305deg,
+    #241e1c 360deg
+  );
+  animation: metal-ring-spin 2.6s linear infinite;
+  box-shadow:
+    0 12px 34px rgba(0, 0, 0, 0.34),
+    0 0 22px rgba(244, 143, 177, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease;
+}
+
+.lorena-metal-pill:hover {
+  animation-duration: 1.3s;
+  transform: translateY(-2px) scale(1.03);
+  box-shadow:
+    0 16px 40px rgba(0, 0, 0, 0.42),
+    0 0 30px rgba(244, 143, 177, 0.48);
+}
+
+.lorena-metal-pill:active {
+  transform: scale(0.97);
+}
+
+.lorena-metal-pill-inner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, #1e1918 0%, #141110 100%);
+  color: #fff6f7;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.lorena-metal-pill-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 22%, rgba(255, 228, 236, 0.32) 50%, transparent 78%);
+  transform: translateX(-130%);
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.lorena-metal-pill:hover .lorena-metal-pill-inner::after {
+  transform: translateX(130%);
+}
+
+/* Shiny Button (designali-in/shiny-button adaptado en rosado editorial) */
+@keyframes shiny-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-24deg);
+  }
+  48%,
+  100% {
+    transform: translateX(240%) skewX(-24deg);
+  }
+}
+
+.lorena-shiny-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(135deg, #f59db8 0%, #e56b96 48%, #c94e7c 100%);
+  border: 1px solid rgba(255, 240, 245, 0.72);
+  box-shadow:
+    0 14px 36px rgba(201, 78, 124, 0.42),
+    0 0 0 1px rgba(255, 255, 255, 0.25) inset,
+    0 2px 10px rgba(255, 255, 255, 0.45) inset;
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 240ms ease,
+    filter 220ms ease;
+}
+
+.lorena-shiny-btn::before {
+  content: "";
+  position: absolute;
+  top: -15%;
+  bottom: -15%;
+  left: 0;
+  width: 44%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.14) 24%,
+    rgba(255, 255, 255, 0.72) 50%,
+    rgba(255, 255, 255, 0.14) 76%,
+    transparent 100%
+  );
+  animation: shiny-sweep 3.1s cubic-bezier(0.25, 0.9, 0.35, 1) infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.lorena-shiny-btn:hover {
+  transform: translateY(-2px) scale(1.035);
+  filter: brightness(1.06);
+  box-shadow:
+    0 20px 48px rgba(214, 94, 138, 0.56),
+    0 0 28px rgba(246, 224, 226, 0.55),
+    0 2px 12px rgba(255, 255, 255, 0.6) inset;
+}
+
+.lorena-shiny-btn:active {
+  transform: scale(0.97);
+}
+
+/* Running pink light beam around featured PricingPlanTilt card */
+@keyframes tilt-beam-spin {
+  from {
+    --tilt-beam-angle: 0deg;
+  }
+  to {
+    --tilt-beam-angle: 360deg;
+  }
+}
+
+.pricing-beam-border {
+  background: conic-gradient(
+    from var(--tilt-beam-angle),
+    rgba(246, 224, 226, 0.14) 0deg,
+    rgba(246, 224, 226, 0.14) 225deg,
+    rgba(244, 143, 177, 0.92) 285deg,
+    #ffffff 320deg,
+    rgba(232, 126, 161, 0.95) 345deg,
+    rgba(246, 224, 226, 0.14) 360deg
+  );
+  animation: tilt-beam-spin 4.2s linear infinite;
+}
+
+/* Liquid Glass Navbar (gughigug/liquid-glass-navbar en rosado) */
+.liquid-glass-shell {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 240, 244, 0.72) 0%,
+    rgba(249, 214, 224, 0.54) 55%,
+    rgba(244, 189, 206, 0.62) 100%
+  );
+  backdrop-filter: blur(22px) saturate(185%);
+  -webkit-backdrop-filter: blur(22px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow:
+    0 12px 38px rgba(201, 78, 124, 0.22),
+    0 4px 16px rgba(0, 0, 0, 0.08),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.9),
+    inset 0 -1.5px 4px rgba(232, 126, 161, 0.25);
+}
+
+.liquid-glass-shell-dark {
+  background: linear-gradient(
+    180deg,
+    rgba(244, 143, 177, 0.28) 0%,
+    rgba(63, 55, 52, 0.72) 55%,
+    rgba(43, 37, 35, 0.8) 100%
+  );
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border: 1px solid rgba(246, 224, 226, 0.52);
+  box-shadow:
+    0 14px 40px rgba(0, 0, 0, 0.36),
+    0 0 24px rgba(244, 143, 177, 0.22),
+    inset 0 1.5px 1px rgba(255, 240, 244, 0.45),
+    inset 0 -1.5px 4px rgba(232, 126, 161, 0.22);
+}
+
+.liquid-glass-orb {
+  background: radial-gradient(
+    circle at 30% 24%,
+    rgba(255, 245, 248, 0.92) 0%,
+    rgba(244, 143, 177, 0.88) 45%,
+    rgba(209, 86, 132, 0.94) 100%
+  );
+  border: 2px solid rgba(255, 232, 239, 0.92);
+  box-shadow:
+    0 10px 30px rgba(209, 86, 132, 0.48),
+    0 0 0 3px rgba(244, 143, 177, 0.32),
+    inset 0 2px 3px rgba(255, 255, 255, 0.85),
+    inset 0 -3px 6px rgba(130, 32, 70, 0.32);
+}
+
+.liquid-glass-orb:hover {
+  box-shadow:
+    0 14px 36px rgba(209, 86, 132, 0.62),
+    0 0 0 5px rgba(244, 143, 177, 0.42),
+    inset 0 2px 4px rgba(255, 255, 255, 0.95);
+}
+
+/* Custom thin scrollbars inside portfolio modal */
+.lorena-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(244, 143, 177, 0.45) transparent;
+}
+.lorena-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.lorena-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.lorena-scroll::-webkit-scrollbar-thumb {
+  background: rgba(244, 143, 177, 0.42);
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .marquee-track,
+  .lorena-metal-pill,
+  .lorena-shiny-btn::before,
+  .pricing-beam-border {
+    animation: none;
+  }
+}
