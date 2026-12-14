@@ -1,0 +1,156 @@
+[
+  {
+    "id": 1,
+    "src": "assets/portfolio/p01.jpg",
+    "label": "Belleza & Glow",
+    "w": 1020,
+    "h": 1360
+  },
+  {
+    "id": 2,
+    "src": "assets/portfolio/p02.jpg",
+    "label": "Editorial Blush",
+    "w": 907,
+    "h": 1360
+  },
+  {
+    "id": 3,
+    "src": "assets/portfolio/p03.jpg",
+    "label": "Denim Editorial",
+    "w": 1088,
+    "h": 1360
+  },
+  {
+    "id": 4,
+    "src": "assets/portfolio/p04.jpg",
+    "label": "Beauty Close-Up",
+    "w": 907,
+    "h": 1360
+  },
+  {
+    "id": 5,
+    "src": "assets/portfolio/p05.jpg",
+    "label": "Noche & Glam",
+    "w": 1020,
+    "h": 1360
+  },
+  {
+    "id": 6,
+    "src": "assets/portfolio/p06.jpg",
+    "label": "Beauty & Lifestyle",
+    "w": 907,
+    "h": 1360
+  },
+  {
+    "id": 7,
+    "src": "assets/portfolio/p07.jpg",
+    "label": "Editorial B&N",
+    "w": 1088,
+    "h": 1360
+  },
+  {
+    "id": 8,
+    "src": "assets/portfolio/p08.jpg",
+    "label": "Studio Silhouette",
+    "w": 907,
+    "h": 1360
+  },
+  {
+    "id": 9,
+    "src": "assets/portfolio/p09.jpg",
+    "label": "Moda Urbana",
+    "w": 1088,
+    "h": 1360
+  },
+  {
+    "id": 10,
+    "src": "assets/portfolio/p10.jpg",
+    "label": "Lookbook Crema",
+    "w": 1077,
+    "h": 1360
+  },
+  {
+    "id": 11,
+    "src": "assets/portfolio/p11.jpg",
+    "label": "Evening Editorial",
+    "w": 1020,
+    "h": 1360
+  },
+  {
+    "id": 12,
+    "src": "assets/portfolio/p12.jpg",
+    "label": "Campaña Moda",
+    "w": 907,
+    "h": 1360
+  },
+  {
+    "id": 13,
+    "src": "assets/portfolio/p13.jpg",
+    "label": "Sonrisa & Lifestyle",
+    "w": 1088,
+    "h": 1360
+  },
+  {
+    "id": 14,
+    "src": "assets/portfolio/p14.jpg",
+    "label": "Retrato Estudio",
+    "w": 907,
+    "h": 1360
+  },
+  {
+    "id": 15,
+    "src": "assets/portfolio/p15.jpg",
+    "label": "Skincare & Makeup",
+    "w": 907,
+    "h": 1360
+  },
+  {
+    "id": 16,
+    "src": "assets/portfolio/p16.jpg",
+    "label": "Editorial Crema",
+    "w": 1077,
+    "h": 1360
+  },
+  {
+    "id": 17,
+    "src": "assets/portfolio/p17.jpg",
+    "label": "Actitud Denim",
+    "w": 1088,
+    "h": 1360
+  },
+  {
+    "id": 18,
+    "src": "assets/portfolio/p18.jpg",
+    "label": "Moda Local",
+    "w": 1077,
+    "h": 1360
+  },
+  {
+    "id": 19,
+    "src": "assets/portfolio/p19.jpg",
+    "label": "Monocromo Chic",
+    "w": 906,
+    "h": 1360
+  },
+  {
+    "id": 20,
+    "src": "assets/portfolio/p20.jpg",
+    "label": "Estudio Clásico",
+    "w": 1077,
+    "h": 1360
+  },
+  {
+    "id": 21,
+    "src": "assets/portfolio/p21.jpg",
+    "label": "Retrato Editorial",
+    "w": 907,
+    "h": 1360
+  },
+  {
+    "id": 22,
+    "src": "assets/portfolio/p22.jpg",
+    "label": "B&N Lookbook",
+    "w": 1077,
+    "h": 1360
+  }
+]
